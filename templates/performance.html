@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Performance | Thread Synchronization Visualizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="top-bar"></div>
+    <header>
+        <h1>Thread Synchronization Visualizer</h1>
+        <p>Performance Monitoring</p>
+    </header>
+
+    <nav>
+        <a href="/">Simulation</a>
+        <a class="active" href="/performance">Performance</a>
+        <a href="/comparison">Comparison & Charts</a>
+    </nav>
+
+    <main class="container">
+        <section class="card">
+            <h2>📈 Simulation Performance</h2>
+            <p>Live execution statistics for the current or most recently started simulation.</p>
+            <div class="mode-display" id="modeDisplay">Mode: —</div>
+            <div class="message" id="performanceStatus">Loading performance data...</div>
+        </section>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">PRODUCED</div>
+                <div class="metric-value" id="produced">0</div>
+                <div class="metric-unit">orders</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">CONSUMED</div>
+                <div class="metric-value" id="consumed">0</div>
+                <div class="metric-unit">orders</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">THROUGHPUT</div>
+                <div class="metric-value" id="throughput">0.00</div>
+                <div class="metric-unit">orders / second</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">EXECUTION TIME</div>
+                <div class="metric-value" id="execution">0.00</div>
+                <div class="metric-unit">seconds</div>
+            </div>
+        </div>
+
+        <section class="card">
+            <h2>📦 Buffer Performance</h2>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-title">CURRENT BUFFER</div>
+                    <div class="metric-value" id="currentBuffer">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">BUFFER CAPACITY</div>
+                    <div class="metric-value" id="bufferSize">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">MAXIMUM USAGE</div>
+                    <div class="metric-value" id="maxBuffer">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">AVG UTILIZATION</div>
+                    <div class="metric-value" id="utilization">0%</div>
+                </div>
+            </div>
+            <h3>Average Buffer Utilization</h3>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>⏳ Thread Waiting Statistics</h2>
+            <div class="wait-grid">
+                <div class="metric-card">
+                    <div class="metric-title">PRODUCER WAIT COUNT</div>
+                    <div class="metric-value" id="producerWaits">0</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-title">CONSUMER WAIT COUNT</div>
+                    <div class="metric-value" id="consumerWaits">0</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='common.js') }}"></script>
+    <script src="{{ url_for('static', filename='performance.js') }}"></script>
+</body>
+</html>
